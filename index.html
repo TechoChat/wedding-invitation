@@ -1151,9 +1151,12 @@
         background: #fff8f4;
         border: 1px solid rgba(230, 169, 180, .45);
         border-radius: 14px;
-        padding: 14px 16px;
+        padding: 14px 18px 12px;
         margin-top: 12px;
+        animation: wishIn .5s ease both;
       }
+
+      @keyframes wishIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
       .wish p {
         font-size: 18px;
@@ -1168,10 +1171,63 @@
         line-height: 1.3;
       }
 
-      #wishList {
-        max-height: 520px;
-        overflow-y: auto;
+      .wish .when {
+        font-family: var(--caps);
+        font-size: 10px;
+        letter-spacing: .18em;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        opacity: .8;
       }
+
+      #wishWrap { max-width: 720px; margin: 18px auto 0; }
+      #wishList { min-height: 40px; }
+      #wishMsg { text-align: center; }
+      #wishPager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+      #wishPager[hidden] { display: none; }
+      #wishPager .pg {
+        width: 42px; height: 42px; border-radius: 50%;
+        border: 1px solid rgba(195, 154, 82, .6);
+        background: rgba(255, 255, 255, .92);
+        color: var(--rose-d); font-size: 24px; line-height: 1; cursor: pointer;
+      }
+      #wishPager .pg:disabled { opacity: .35; cursor: default; }
+      #wishPager .pinfo { font-family: var(--caps); font-size: 12px; letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; }
+
+      body.modal-open { overflow: hidden; }
+      #wishModal {
+        position: fixed; inset: 0; z-index: 95;
+        background: rgba(40, 20, 28, .6);
+        display: flex; align-items: center; justify-content: center;
+        padding: 16px; overflow-y: auto;
+        opacity: 0; visibility: hidden; transition: .25s;
+      }
+      #wishModal.on { opacity: 1; visibility: visible; }
+      #wishModal .box {
+        position: relative; width: 100%; max-width: 520px;
+        background: #fff; border: 1px solid rgba(195, 154, 82, .45);
+        border-radius: 22px; padding: 30px 24px 26px; text-align: center;
+        box-shadow: 0 24px 60px rgba(40, 20, 28, .35);
+        transform: translateY(14px) scale(.98); transition: transform .25s;
+        margin: auto;
+      }
+      #wishModal.on .box { transform: none; }
+      #wishModal .x {
+        position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+        border-radius: 50%; border: 0; background: var(--blush); color: var(--ink);
+        font-size: 22px; cursor: pointer;
+      }
+      #wishModal h3 { font-family: var(--script); font-weight: 400; font-size: 44px; line-height: 1.15; padding-bottom: 4px; }
+      #wishModal .cnt { font-size: 13px; color: var(--ink-soft); text-align: right; margin-top: 2px; font-style: italic; }
+      #wishModal .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+      #wishModal .btn[disabled] { opacity: .6; cursor: default; transform: none; }
+      #wishToast {
+        position: fixed; left: 50%; bottom: 24px; z-index: 96;
+        transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+        background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 99px;
+        font-size: 17px; transition: .3s; max-width: 90vw; text-align: center;
+      }
+      #wishToast.on { opacity: 1; transform: translate(-50%, 0); }
 
       footer {
         text-align: center;
@@ -1592,18 +1648,17 @@
         <div class="card2 reveal" style="max-width:720px;margin:0 auto">
           <div class="kicker">Guestbook</div>
           <h3 class="t gold">Wishes for the Couple</h3>
-          <p style="color:var(--ink-soft);font-style:italic">Leave a blessing or a little note for Devanshi &amp; Utsav.
-          </p>
-          <form class="f" id="wishForm" hidden>
-            <input id="wName" maxlength="60" placeholder="Your name" required>
-            <textarea id="wMsg" maxlength="600" rows="4" placeholder="Your message to the newlyweds…"
-              required></textarea>
-            <button class="btn" type="submit">Send your wishes ♡</button>
-            <p class="tiny" id="wStatus" style="text-align:center"></p>
-          </form>
-          <p class="tiny" id="wishOff">The guestbook opens when this invitation is viewed signed in to Claude with
-            access to it.</p>
-          <div id="wishList"></div>
+          <p style="color:var(--ink-soft);font-style:italic">Leave a blessing or a little note for Devanshi &amp; Utsav.</p>
+          <p style="margin-top:20px"><button class="btn" type="button" id="wishOpen">&#9998; Leave your wishes</button></p>
+        </div>
+        <div id="wishWrap">
+          <div id="wishList" aria-live="polite"></div>
+          <p class="tiny" id="wishMsg">Loading wishes…</p>
+          <nav id="wishPager" hidden aria-label="Wishes pages">
+            <button type="button" class="pg" id="wishPrev" aria-label="Newer wishes">&#8249;</button>
+            <span class="pinfo" id="wishInfo"></span>
+            <button type="button" class="pg" id="wishNext" aria-label="Older wishes">&#8250;</button>
+          </nav>
         </div>
       </div>
     </section>
@@ -1622,6 +1677,27 @@
     <button id="music-btn" type="button" aria-label="Play or pause music">♪</button>
     <audio id="music" src="music.mp3" loop preload="auto"  ></audio>
     <div id="lb"><img id="lbImg" alt=""><button type="button" aria-label="Close">×</button></div>
+
+    <div id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wmTitle" aria-hidden="true">
+      <div class="box">
+        <button type="button" class="x" id="wishClose" aria-label="Close">×</button>
+        <div class="kicker">Guestbook</div>
+        <h3 class="gold" id="wmTitle">Your Wishes</h3>
+        <form class="f" id="wishForm" novalidate>
+          <label>Your name
+            <input id="wName" name="name" maxlength="60" autocomplete="name" placeholder="e.g. Aunty Meena" required>
+          </label>
+          <label>Your message
+            <textarea id="wMsg" name="msg" maxlength="600" rows="5" placeholder="Your blessing for the newlyweds…" required></textarea>
+          </label>
+          <div class="cnt"><span id="wCnt">0</span> / 600</div>
+          <input class="hp" id="wWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit" id="wSend">Send your wishes ♡</button>
+          <p class="tiny" id="wStatus" style="text-align:center" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <div id="wishToast" role="status"></div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -1769,6 +1845,77 @@
         };
         if (!reduce) requestAnimationFrame(draw);
 
+        // ===== Guestbook (wishes) — talks to /api/wishes =====
+        (() => {
+          const PER = 4;                       // wishes shown per page
+          const list = $("wishList"), msgEl = $("wishMsg"), pager = $("wishPager");
+          const modal = $("wishModal"), form = $("wishForm"), openBtn = $("wishOpen");
+          let page = 1, pages = 1, busy = false;
+
+          const fmt = t => { try { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch { return ""; } };
+          const render = (items, animate) => {
+            list.textContent = "";
+            items.forEach(w => {
+              const box = document.createElement("div"); box.className = "wish";
+              const p = document.createElement("p"); p.textContent = String(w.msg ?? "");
+              const by = document.createElement("div"); by.className = "by"; by.textContent = "— " + (String(w.name ?? "").trim() || "A guest");
+              const when = document.createElement("div"); when.className = "when"; when.textContent = fmt(w.at);
+              box.append(p, by, when); list.appendChild(box);
+            });
+          };
+          const load = async (p, scroll) => {
+            if (busy) return; busy = true;
+            try {
+              const r = await fetch(`/api/wishes?page=${p}&limit=${PER}`, { cache: "no-store" });
+              if (!r.ok) throw new Error(r.status);
+              const d = await r.json();
+              page = d.page; pages = d.pages;
+              render(d.wishes || []);
+              msgEl.hidden = (d.wishes || []).length > 0;
+              msgEl.textContent = "Be the first to leave a blessing ♡";
+              pager.hidden = pages <= 1;
+              $("wishInfo").textContent = `Page ${page} of ${pages}`;
+              $("wishPrev").disabled = page <= 1;
+              $("wishNext").disabled = page >= pages;
+              if (scroll) list.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch {
+              list.textContent = ""; pager.hidden = true; msgEl.hidden = false;
+              msgEl.textContent = "The wishes can't be loaded right now. Please try again later.";
+            } finally { busy = false; }
+          };
+          $("wishPrev").onclick = () => load(page - 1, true);
+          $("wishNext").onclick = () => load(page + 1, true);
+
+          // modal
+          const toast = t => { const el = $("wishToast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 3800); };
+          const open = () => { modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); $("wStatus").textContent = ""; setTimeout(() => $("wName").focus(), 120); };
+          const close = () => { modal.classList.remove("on"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open"); openBtn.focus({ preventScroll: true }); };
+          openBtn.onclick = open;
+          $("wishClose").onclick = close;
+          modal.addEventListener("click", e => { if (e.target === modal) close(); });
+          addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("on")) close(); });
+          $("wMsg").addEventListener("input", () => { $("wCnt").textContent = $("wMsg").value.length; });
+
+          form.addEventListener("submit", async e => {
+            e.preventDefault();
+            const name = $("wName").value.trim(), msg = $("wMsg").value.trim(), st = $("wStatus"), btn = $("wSend");
+            if (!name || !msg) { st.textContent = "Please add your name and a message."; return; }
+            btn.disabled = true; st.textContent = "Sending…";
+            try {
+              const r = await fetch("/api/wishes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, msg, website: $("wWeb").value }) });
+              const d = await r.json().catch(() => ({}));
+              if (!r.ok) { st.textContent = d.message || "Sorry, your wishes couldn't be saved. Please try again."; return; }
+              form.reset(); $("wCnt").textContent = "0"; close();
+              toast("Thank you for your blessings ♡");
+              await load(1, true);
+            } catch { st.textContent = "Sorry, something went wrong. Please try again."; }
+            finally { btn.disabled = false; }
+          });
+
+          // load when the section is near the screen
+          new IntersectionObserver((es, ob) => { if (es.some(x => x.isIntersecting)) { ob.disconnect(); load(1); } }, { rootMargin: "400px" }).observe($("wishes"));
+        })();
+
         const cuse = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
         const txt = v => String(v ?? "");
         (async () => {
@@ -1777,16 +1924,6 @@
           const uid = user ? await user.id().catch(() => null) : null;
           const isOwner = user ? await user.isOwner().catch(() => false) : false;
           if (db) {
-            db.collection("wishes").orderBy("at", "desc").limit(200).onSnapshot(snap => {
-              const list = $("wishList"); list.textContent = "";
-              snap.docs.forEach(d => {
-                const w = d.data() || {};
-                const box = document.createElement("div"); box.className = "wish";
-                const p = document.createElement("p"); p.textContent = txt(w.msg);
-                const by = document.createElement("div"); by.className = "by"; by.textContent = "— " + (txt(w.name) || "A guest");
-                box.append(p, by); list.appendChild(box);
-              });
-            }, () => { });
             db.collection("photos").limit(300).onSnapshot(snap => {
               const g = $("guestGal"); g.textContent = "";
               snap.docs.forEach(d => ((d.data() || {}).ids || []).forEach(id => {
@@ -1820,17 +1957,6 @@
               $("rStatus").textContent = "Sending…";
               try { await myR.set({ name, attending, count: $("rCount").value, note: $("rNote").value.trim().slice(0, 500), at: Date.now() }); $("rStatus").textContent = attending === "yes" ? "Thank you! We can't wait to celebrate with you ♡" : "Thank you for letting us know. We'll miss you ♡"; }
               catch { $("rStatus").textContent = "Sorry, your RSVP couldn't be saved. Please message the family directly."; }
-            });
-            $("wishForm").hidden = false; $("wishOff").hidden = true;
-            const mine = db.doc("wishes/" + uid);
-            mine.get().then(d => { const w = d.data(); if (w) { $("wName").value = w.name || ""; $("wMsg").value = w.msg || ""; } }).catch(() => { });
-            $("wishForm").addEventListener("submit", async e => {
-              e.preventDefault();
-              const name = $("wName").value.trim().slice(0, 60), msg = $("wMsg").value.trim().slice(0, 600);
-              if (!name || !msg) return;
-              $("wStatus").textContent = "Sending…";
-              try { await mine.set({ name, msg, at: Date.now() }); $("wStatus").textContent = "Thank you for your blessings ♡"; }
-              catch { $("wStatus").textContent = "Sorry, your message couldn't be saved."; }
             });
           }
           const assets = await cuse("assets");
