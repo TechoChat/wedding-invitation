@@ -6,8 +6,11 @@
 
 const crypto = require("crypto");
 
-const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
-const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "";
+// strip stray spaces, line breaks and wrapping quotes that often sneak in when pasting into Vercel
+const tidy = (v) => String(v || "").trim().replace(/^["']+|["']+$/g, "").trim();
+const SB_URL = tidy(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL).replace(/\/(rest\/v1)?\/?$/, "");
+const SB_KEY = tidy(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY);
+const DEBUG = process.env.WISHES_DEBUG === "1"; // temporary: shows the real error in the response
 
 const COOLDOWN_SECONDS = 20; // one submission per visitor every 20 s (anti-spam)
 const MAX_NAME = 60;
@@ -99,6 +102,8 @@ module.exports = async (req, res) => {
     return send(res, 405, { error: "method_not_allowed" });
   } catch (err) {
     console.error("wishes api error:", err);
-    return send(res, 500, { error: "server", message: "Something went wrong. Please try again." });
+    const body = { error: "server", message: "Something went wrong. Please try again." };
+    if (DEBUG) body.detail = String(err && err.message ? err.message : err).slice(0, 400);
+    return send(res, 500, body);
   }
 };
