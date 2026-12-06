@@ -1,0 +1,1862 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <!doctype html>
+  <html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Devanshi weds Utsav</title>
+    <link rel="artifact-thumbnail" href="thumb.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Noto+Serif+Gujarati:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap"
+      rel="stylesheet">
+    <style>
+      :root {
+        --blush: #f9e4e6;
+        --cream: #fdf8f1;
+        --sage-d: #7f9c79;
+        --rose: #e6a9b4;
+        --rose-d: #c27384;
+        --gold: #c39a52;
+        --gold-hi: #ead199;
+        --gold-lo: #9a7232;
+        --ink: #5f3a48;
+        --ink-soft: #8f6b78;
+        --script: "Great Vibes", "Lora", cursive;
+        --serif: "Cormorant Garamond", "Cardo", Georgia, serif;
+        --caps: "Cinzel", "Cardo", Georgia, serif;
+        --guj: "Noto Serif Gujarati", "FreeSerif", serif;
+        --deva: "Tiro Devanagari Sanskrit", "FreeSerif", serif;
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: light;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 19px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      body.locked {
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .gold {
+        background: linear-gradient(100deg, var(--gold-lo), var(--gold) 30%, var(--gold-hi) 48%, var(--gold) 62%, var(--gold-lo));
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 7s linear infinite;
+      }
+
+      @keyframes shimmer {
+        to {
+          background-position: -220% 0;
+        }
+      }
+
+      .script {
+        font-family: var(--script);
+        font-weight: 400;
+        line-height: 1.15;
+        padding-bottom: .08em;
+      }
+
+      .kicker {
+        font-family: var(--caps);
+        font-size: 12px;
+        letter-spacing: .32em;
+        text-transform: uppercase;
+        color: var(--rose-d);
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      section {
+        padding: 84px 0;
+        position: relative;
+      }
+
+      .sec-head {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .sec-head h2 {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: clamp(44px, 9vw, 68px);
+        line-height: 1.12;
+        padding-bottom: 6px;
+      }
+
+      .sec-head p {
+        color: var(--ink-soft);
+        font-style: italic;
+        max-width: 560px;
+        margin: 6px auto 0;
+      }
+
+      .flourish {
+        width: 170px;
+        height: 18px;
+        margin: 12px auto 0;
+        display: block;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 1.1s ease, transform 1.1s ease;
+      }
+
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--caps);
+        font-size: 13px;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--rose-d);
+        padding: 14px 26px;
+        border-radius: 99px;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(194, 115, 132, .28);
+        transition: transform .2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.ghost {
+        background: rgba(255, 255, 255, .75);
+        color: var(--ink);
+        border: 1px solid rgba(195, 154, 82, .6);
+        box-shadow: none;
+      }
+
+      .tiny {
+        font-size: 15px;
+        color: var(--ink-soft);
+        font-style: italic;
+        margin-top: 10px;
+      }
+
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        width: 100%;
+        height: 100%;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .bhag {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .bhag .guj {
+        font-family: var(--guj);
+        color: var(--rose-d);
+        font-size: 17px;
+        line-height: 1.5;
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        grid-auto-flow: dense;
+      }
+
+      .grid img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 14px;
+        cursor: zoom-in;
+        box-shadow: 0 8px 20px rgba(95, 58, 72, .08);
+        background: var(--blush);
+      }
+
+      .grid img.wide {
+        grid-column: span 2;
+        aspect-ratio: auto;
+      }
+
+      .grid img.wide {
+        min-height: 0;
+      }
+
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+
+        .grid img.wide {
+          grid-column: span 2;
+          aspect-ratio: 4/3;
+        }
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        background: radial-gradient(120% 80% at 50% 35%, #fffaf4 0%, #fcefe9 50%, #f6d9de 100%);
+        transition: opacity 1.2s ease, visibility 1.2s;
+      }
+
+      #splash.gone {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #splash .guj {
+        font-family: var(--guj);
+        color: var(--rose-d);
+        font-size: 18px;
+      }
+
+      #splash .mono {
+        width: 150px;
+        height: 150px;
+        margin: 22px auto 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(195, 154, 82, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      #splash .mono::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 1px dashed rgba(195, 154, 82, .45);
+        animation: spin 30s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #splash .mono span {
+        font-family: var(--script);
+        font-size: 62px;
+        line-height: 1.2;
+      }
+
+      #splash h1 {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: clamp(46px, 12vw, 76px);
+        line-height: 1.15;
+        padding-bottom: 4px;
+      }
+
+      #splash .date {
+        font-family: var(--caps);
+        letter-spacing: .35em;
+        font-size: 13px;
+        color: var(--sage-d);
+        margin: 8px 0 30px;
+      }
+
+      #splash .btn {
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          box-shadow: 0 0 0 10px rgba(194, 115, 132, .12), 0 8px 22px rgba(194, 115, 132, .28);
+        }
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(253, 248, 241, .88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(195, 154, 82, .25);
+        transform: translateY(-100%);
+        transition: transform .5s;
+      }
+
+      nav.show {
+        transform: none;
+      }
+
+      nav .in {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 16px;
+      }
+
+      nav .logo {
+        font-family: var(--script);
+        font-size: 30px;
+        text-decoration: none;
+        flex: none;
+        line-height: 1.2;
+      }
+
+      nav .links {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+        padding-right: 30px;
+      }
+
+      nav .links::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav .links a {
+        font-family: var(--caps);
+        font-size: 11px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        color: var(--ink-soft);
+        padding: 8px 0;
+      }
+
+      #home {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 0;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0 0 30% 0;
+        overflow: hidden;
+      }
+
+      @media (min-width: 900px) {
+        .hero-bg {
+          bottom: 0;
+        }
+      }
+
+      .hero-bg img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 25%;
+        opacity: 0;
+        transition: opacity 2s ease;
+      }
+
+      .hero-bg img.on {
+        opacity: 1;
+        animation: kb 9s ease-out forwards;
+      }
+
+      @keyframes kb {
+        from {
+          transform: scale(1.12);
+        }
+
+        to {
+          transform: scale(1.0);
+        }
+      }
+
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(253, 248, 241, 0) 55%, rgba(253, 248, 241, .7) 80%, var(--cream) 100%);
+      }
+
+      .hero-txt {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        text-align: center;
+        padding: 0 16px 56px;
+      }
+
+      .hero-txt .guj {
+        font-family: var(--guj);
+        color: var(--rose-d);
+        font-size: 16px;
+      }
+
+      .hero-txt .shubh {
+        font-family: var(--caps);
+        letter-spacing: .5em;
+        font-size: 13px;
+        color: var(--sage-d);
+        margin: 14px 0 0 .5em;
+      }
+
+      .hero-txt h1 {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: clamp(58px, 15vw, 120px);
+        line-height: 1.1;
+        padding-bottom: 6px;
+      }
+
+      .hero-txt h1 .amp {
+        font-size: .55em;
+        vertical-align: middle;
+        margin: 0 .1em;
+      }
+
+      .hero-txt .date {
+        font-family: var(--caps);
+        letter-spacing: .28em;
+        font-size: 14px;
+        color: var(--ink);
+        margin: 8px 0 26px;
+      }
+
+      #countdown {
+        padding-top: 60px;
+      }
+
+      .cd {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .cd div {
+        width: 100px;
+        padding: 18px 6px 14px;
+        border-radius: 60px 60px 14px 14px;
+        background: #fff;
+        border: 1px solid rgba(195, 154, 82, .4);
+        text-align: center;
+        box-shadow: 0 10px 26px rgba(194, 115, 132, .1);
+      }
+
+      .cd b {
+        display: block;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 42px;
+        line-height: 1.1;
+        color: var(--gold-lo);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cd span {
+        font-family: var(--caps);
+        font-size: 11px;
+        letter-spacing: .25em;
+        color: var(--sage-d);
+      }
+
+      @media (max-width: 460px) {
+        .cd {
+          gap: 8px;
+        }
+
+        .cd div {
+          width: calc(25% - 6px);
+        }
+
+        .cd b {
+          font-size: 32px;
+        }
+
+        .cd span {
+          font-size: 9px;
+          letter-spacing: .15em;
+        }
+      }
+
+      /* ===== Photo carousel ===== */
+      .car {
+        position: relative;
+        margin: 0 -16px;
+      }
+
+      .car-track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px calc(50% - 150px) 26px;
+        scrollbar-width: none;
+        outline: none;
+        overscroll-behavior-x: contain;
+      }
+
+      .car-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .car-slide {
+        flex: 0 0 300px;
+        scroll-snap-align: center;
+        transition: transform .5s ease, opacity .5s ease;
+        transform: scale(.88);
+        opacity: .55;
+      }
+
+      .car-slide.active {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .car-slide img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        display: block;
+        border-radius: 18px;
+        border: 6px solid #fff;
+        box-shadow: 0 14px 34px rgba(95, 58, 72, .16);
+        cursor: zoom-in;
+        background: var(--blush);
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+
+      @media (max-width: 640px) {
+        .car {
+          margin: 0 -16px;
+        }
+
+        .car-track {
+          gap: 12px;
+          padding: 14px calc(50% - 38vw) 22px;
+        }
+
+        .car-slide {
+          flex-basis: 76vw;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .car-track {
+          scroll-behavior: auto;
+        }
+
+        .car-slide {
+          transition: none;
+        }
+      }
+
+      .doodles {
+        display: flex;
+        justify-content: center;
+        gap: 26px;
+        margin-top: 34px;
+        opacity: .8;
+      }
+
+      .doodles svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      #gallery {
+        background: linear-gradient(180deg, var(--cream), #fbeeee 25%, #fbeeee 75%, var(--cream));
+      }
+
+      .feat {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .feat figure {
+        background: #fff;
+        padding: 10px 10px 16px;
+        border-radius: 16px;
+        box-shadow: 0 14px 34px rgba(95, 58, 72, .1);
+        text-align: center;
+      }
+
+      .feat figure:nth-child(1) {
+        rotate: -1.5deg;
+      }
+
+      .feat figure:nth-child(3) {
+        rotate: 1.5deg;
+      }
+
+      .feat img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 10px;
+        cursor: zoom-in;
+      }
+
+      .feat figcaption {
+        font-family: var(--script);
+        font-size: 30px;
+        color: var(--rose-d);
+        margin-top: 8px;
+        line-height: 1.2;
+      }
+
+      .union {
+        margin-top: 8px;
+      }
+
+      .masonry {
+        columns: 3 220px;
+        column-gap: 14px;
+      }
+
+      .masonry img {
+        width: 100%;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        break-inside: avoid;
+        cursor: zoom-in;
+        box-shadow: 0 8px 20px rgba(95, 58, 72, .08);
+      }
+
+      @media (max-width: 640px) {
+        .feat {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          max-width: 360px;
+          margin: 0 auto;
+        }
+
+        .masonry {
+          columns: 2;
+          column-gap: 10px;
+        }
+
+        .masonry img {
+          margin-bottom: 10px;
+        }
+      }
+
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .story .ph {
+        border-radius: 220px 220px 18px 18px;
+        overflow: hidden;
+        border: 8px solid #fff;
+        box-shadow: 0 18px 40px rgba(95, 58, 72, .14);
+      }
+
+      .story .ph img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+      }
+
+      .story blockquote {
+        font-family: var(--script);
+        font-size: clamp(32px, 6vw, 42px);
+        color: var(--rose-d);
+        line-height: 1.25;
+        margin-bottom: 18px;
+      }
+
+      .story p {
+        margin-bottom: 14px;
+      }
+
+      @media (max-width: 760px) {
+        .story {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .story .ph {
+          max-width: 380px;
+          margin: 0 auto;
+        }
+
+        .story .txt {
+          text-align: center;
+        }
+
+        .story .flourish {
+          margin: 12px auto 0 !important;
+        }
+      }
+
+      #bigday {
+        background: linear-gradient(180deg, var(--cream), #eef3ea 30%, #eef3ea 70%, var(--cream));
+      }
+
+      .big {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .big .ph img {
+        border-radius: 18px;
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: 50% 25%;
+        box-shadow: 0 18px 40px rgba(95, 58, 72, .14);
+      }
+
+      .big .card {
+        background: #fff;
+        border-radius: 22px;
+        padding: 40px 26px;
+        text-align: center;
+        border: 1px solid rgba(195, 154, 82, .35);
+      }
+
+      .big .card h3 {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: 54px;
+        line-height: 1.15;
+        padding-bottom: 4px;
+      }
+
+      .big .when {
+        font-family: var(--caps);
+        letter-spacing: .2em;
+        font-size: 14px;
+        color: var(--sage-d);
+        margin: 12px 0 18px;
+        line-height: 2;
+      }
+
+      .big .btns {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+
+      @media (max-width: 760px) {
+        .big {
+          grid-template-columns: 1fr;
+        }
+
+        .big .ph {
+          max-width: 420px;
+          margin: 0 auto;
+        }
+      }
+
+      .tl {
+        max-width: 640px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .tl::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        bottom: 10px;
+        width: 1px;
+        background: linear-gradient(var(--gold), var(--rose), var(--gold));
+      }
+
+      .tl .it {
+        display: grid;
+        grid-template-columns: 1fr 44px 1fr;
+        align-items: center;
+        margin-bottom: 26px;
+      }
+
+      .tl .time {
+        text-align: right;
+        font-family: var(--caps);
+        font-size: 14px;
+        letter-spacing: .1em;
+        color: var(--sage-d);
+        padding-right: 14px;
+      }
+
+      .tl .dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid rgba(195, 154, 82, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .tl .what {
+        padding-left: 14px;
+      }
+
+      .tl .what b {
+        display: block;
+        font-size: 25px;
+        font-weight: 500;
+        line-height: 1.15;
+      }
+
+      .tl .what small {
+        font-size: 16px;
+        color: var(--ink-soft);
+        font-style: italic;
+        line-height: 1.3;
+        display: block;
+      }
+
+      .tl .it.main .what b {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: 40px;
+        color: var(--rose-d);
+      }
+
+      .tl .it.main .dot {
+        background: var(--blush);
+        border-color: var(--rose-d);
+      }
+
+      .dayhead {
+        text-align: center;
+        margin-bottom: 30px;
+        font-family: var(--caps);
+        letter-spacing: .25em;
+        font-size: 15px;
+      }
+
+      #family {
+        background: linear-gradient(180deg, var(--cream), #f8eef4 30%, #f8eef4 70%, var(--cream));
+      }
+
+      .mantra {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .mantra .om {
+        font-family: var(--deva);
+        font-size: 56px;
+        line-height: 1.2;
+      }
+
+      .mantra .guj {
+        font-family: var(--guj);
+        color: var(--rose-d);
+        font-size: 18px;
+        margin-top: 6px;
+      }
+
+      .fam {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .card2 {
+        background: #fff;
+        border: 1px solid rgba(195, 154, 82, .35);
+        border-radius: 22px;
+        padding: 34px 24px;
+        text-align: center;
+      }
+
+      .fam .msg {
+        font-style: italic;
+        color: var(--ink-soft);
+        margin-bottom: 18px;
+      }
+
+      .fam h3 {
+        font-family: var(--caps);
+        font-weight: 500;
+        font-size: 19px;
+        letter-spacing: .12em;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+
+      .fam .role {
+        font-family: var(--script);
+        font-size: 30px;
+        color: var(--rose-d);
+        margin-top: 8px;
+        line-height: 1.2;
+      }
+
+      @media (max-width: 700px) {
+        .fam {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      @media (max-width: 760px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card2 h3.t {
+        font-family: var(--script);
+        font-weight: 400;
+        font-size: 44px;
+        line-height: 1.15;
+        padding-bottom: 4px;
+      }
+
+      .addr {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 10px 0 4px;
+        line-height: 1.3;
+      }
+
+      form.f {
+        display: grid;
+        gap: 12px;
+        text-align: left;
+        margin-top: 16px;
+      }
+
+      .f label {
+        font-family: var(--caps);
+        font-size: 11px;
+        letter-spacing: .2em;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        display: block;
+      }
+
+      .f input,
+      .f textarea,
+      .f select {
+        font-family: var(--serif);
+        font-size: 18px;
+        color: var(--ink);
+        background: var(--cream);
+        border: 1px solid rgba(195, 154, 82, .45);
+        border-radius: 12px;
+        padding: 12px 14px;
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      .f .opts {
+        display: grid;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .f .opts label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-family: var(--serif);
+        font-size: 18px;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--ink);
+        background: var(--cream);
+        border: 1px solid rgba(195, 154, 82, .35);
+        border-radius: 12px;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+
+      .f .opts input {
+        width: auto;
+        margin: 0;
+        accent-color: var(--rose-d);
+      }
+
+      .f .btn {
+        justify-self: center;
+        margin-top: 4px;
+      }
+
+      #rsvpAdmin {
+        margin-top: 26px;
+        text-align: left;
+        overflow-x: auto;
+      }
+
+      #rsvpAdmin table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+
+      #rsvpAdmin td,
+      #rsvpAdmin th {
+        border-bottom: 1px dashed rgba(195, 154, 82, .4);
+        padding: 8px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      #rsvpAdmin th {
+        font-family: var(--caps);
+        font-size: 11px;
+        letter-spacing: .15em;
+        color: var(--ink-soft);
+      }
+
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .gal img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 10px;
+        background: var(--blush);
+        cursor: zoom-in;
+      }
+
+      .wish {
+        text-align: left;
+        background: #fff8f4;
+        border: 1px solid rgba(230, 169, 180, .45);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-top: 12px;
+      }
+
+      .wish p {
+        font-size: 18px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .wish .by {
+        font-family: var(--script);
+        font-size: 26px;
+        color: var(--rose-d);
+        line-height: 1.3;
+      }
+
+      #wishList {
+        max-height: 520px;
+        overflow-y: auto;
+      }
+
+      footer {
+        text-align: center;
+        padding: 70px 16px 100px;
+        background: linear-gradient(180deg, var(--cream), #f6dfe3);
+      }
+
+      footer .mono {
+        font-family: var(--script);
+        font-size: 64px;
+        line-height: 1.2;
+      }
+
+      footer .names {
+        font-family: var(--caps);
+        letter-spacing: .3em;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+
+      footer .jsk {
+        font-family: var(--guj);
+        color: var(--rose-d);
+        margin-top: 18px;
+      }
+
+      #music-btn {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 60;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1px solid rgba(195, 154, 82, .6);
+        background: rgba(255, 255, 255, .92);
+        color: var(--rose-d);
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(95, 58, 72, .15);
+      }
+
+      #music-btn.playing {
+        animation: spin 6s linear infinite;
+      }
+
+      #lb {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(40, 20, 28, .88);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        visibility: hidden;
+        transition: .3s;
+      }
+
+      #lb.on {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #lb img {
+        max-height: 90vh;
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      #lb button {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, .9);
+        font-size: 22px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+
+  <body class="locked">
+
+    <div id="splash">
+      <div>
+        <div class="bhag">
+          <div class="guj">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
+          <div class="guj">॥ જય શ્રી કૃષ્ણ ॥</div>
+        </div>
+        <div class="mono"><span class="gold"><img src="./logo.png" alt="D&amp;U" width="100" height="100"></span></div>
+        <div class="kicker">You are invited to the wedding of</div>
+        <h1 class="gold">Devanshi &amp; Utsav</h1>
+        <div class="date">15 · 02 · 2027</div>
+        <button class="btn" id="openBtn" type="button">♡ Open Invitation</button>
+        <p class="tiny">Best enjoyed with sound on</p>
+      </div>
+    </div>
+
+    <canvas class="petals" id="petals"></canvas>
+
+    <nav id="nav">
+      <div class="in">
+        <a class="logo gold" href="#home"><img src="./logo.png" alt="D&amp;U" width="30" height="30"></a>
+        <!-- <div class="links">
+          <a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#story">Our Story</a><a href="#bigday">The Big
+            Day</a>
+          <a href="#timeline">Timeline</a><a href="#family">Family</a><a href="#rsvp">RSVP</a><a
+            href="#memories">Photos</a><a href="#wishes">Wishes</a>
+        </div> -->
+      </div>
+    </nav>
+
+    <section id="home">
+      <div class="hero-bg" id="heroBg">
+        <img src="photos/portrait.jpg" alt="Devanshi and Utsav" class="off" style="object-position:50% 25%">
+        <img src="photos/huts.jpg" alt="Devanshi and Utsav at the pastel beach huts" style="object-position:50% 72%">
+        <img src="photos/rings.jpg" alt="Devanshi and Utsav showing their rings" style="object-position:50% 25%">
+        <img src="photos/sit.jpg" alt="Devanshi and Utsav sitting together on a garden path"
+          style="object-position:50% 35%">
+        <img src="photos/bench1.jpg" alt="Utsav placing a flower in Devanshi's hair" style="object-position:50% 45%">
+      </div>
+      <div class="hero-txt">
+        <div class="bhag">
+          <div class="guj">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
+          <div class="guj">॥ જય શ્રી કૃષ્ણ ॥</div>
+        </div>
+        <div class="shubh">SHUBH VIVAH</div>
+        <h1 class="gold">Devanshi <span class="amp">&amp;</span> Utsav</h1>
+        <div class="date">MONDAY · 15 FEBRUARY 2027 · BARDOLI</div>
+        <a class="btn" href="#countdown">Save our date</a>
+      </div>
+    </section>
+
+    <section id="countdown">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">The wait is almost over</div>
+          <h2 class="gold">Counting Down to Forever</h2>
+        </div>
+        <div class="cd reveal">
+          <div><b id="cdD">00</b><span>DAYS</span></div>
+          <div><b id="cdH">00</b><span>HOURS</span></div>
+          <div><b id="cdM">00</b><span>MINS</span></div>
+          <div><b id="cdS">00</b><span>SECS</span></div>
+        </div>
+        <div class="doodles reveal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#c27384" stroke-width="1.4">
+            <path d="M20 33s-11-7-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" />
+          </svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="#c39a52" stroke-width="1.4">
+            <circle cx="16" cy="24" r="8" />
+            <circle cx="24" cy="24" r="8" />
+            <path d="M16 16l2-5h-4zM24 16l2-5h-4z" />
+          </svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="#7f9c79" stroke-width="1.4">
+            <path d="M6 20l28-12-10 26-4-10z M20 24l14-16" />
+          </svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="#c27384" stroke-width="1.4">
+            <path d="M8 26c4-10 10-12 12-6 2-6 8-4 12 6" />
+            <circle cx="20" cy="12" r="3" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">Gallery</div>
+          <h2 class="gold">Glimpses of Togetherness</h2>
+          <svg class="flourish" viewBox="0 0 200 20">
+            <use href="#flo" />
+          </svg>
+        </div>
+        <div class="union">
+          <div class="sec-head reveal">
+            <h2 class="gold">A Timeless Union</h2>
+            <p>Little moments, big love, a lifetime ahead.</p>
+          </div>
+          <div class="car reveal" id="car" aria-roledescription="carousel" aria-label="Photo gallery">
+            <div class="car-track" id="carTrack" tabindex="0">
+              <div class="car-slide"><img src="photos/huts.jpg" alt="At the pastel beach huts" loading="lazy"
+                  style="object-position:50% 78%"></div>
+              <div class="car-slide"><img src="photos/rings.jpg" alt="Showing their rings" loading="lazy"
+                  style="object-position:50% 30%"></div>
+              <div class="car-slide"><img src="photos/lift1.jpg" alt="Utsav lifting Devanshi" loading="lazy"
+                  style="object-position:55% 40%"></div>
+              <div class="car-slide"><img src="photos/flowers.jpg" alt="Under the white blossoms" loading="lazy"
+                  style="object-position:50% 45%"></div>
+              <div class="car-slide"><img src="photos/formal1.jpg" alt="Devanshi and Utsav dressed up" loading="lazy"
+                  style="object-position:50% 40%"></div>
+              <div class="car-slide"><img src="photos/sea.jpg" alt="By the ocean" loading="lazy"
+                  style="object-position:45% 50%"></div>
+              <div class="car-slide"><img src="photos/carry.jpg" alt="At the colourful huts" loading="lazy"
+                  style="object-position:50% 72%"></div>
+              <div class="car-slide"><img src="photos/bench1.jpg" alt="A flower in her hair" loading="lazy"
+                  style="object-position:50% 45%"></div>
+              <div class="car-slide"><img src="photos/lift2.jpg" alt="A joyful lift" loading="lazy"
+                  style="object-position:50% 30%"></div>
+              <div class="car-slide"><img src="photos/smile.jpg" alt="Smiles under the trees" loading="lazy"
+                  style="object-position:50% 55%"></div>
+              <div class="car-slide"><img src="photos/stairs.jpg" alt="On the wooden steps" loading="lazy"
+                  style="object-position:50% 40%"></div>
+              <div class="car-slide"><img src="photos/cafe.jpg" alt="A sunny afternoon together" loading="lazy"
+                  style="object-position:50% 50%"></div>
+              <div class="car-slide"><img src="photos/formal2.jpg" alt="Among the hibiscus flowers" loading="lazy"
+                  style="object-position:50% 45%"></div>
+              <div class="car-slide"><img src="photos/bench2.jpg" alt="Laughing together" loading="lazy"
+                  style="object-position:40% 40%"></div>
+              <div class="car-slide"><img src="photos/sit.jpg" alt="Sitting together on a garden path" loading="lazy"
+                  style="object-position:50% 35%"></div>
+              <div class="car-slide"><img src="photos/path.jpg" alt="A happy moment on the garden path" loading="lazy"
+                  style="object-position:50% 50%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap story">
+        <div class="ph reveal"><img src="photos/proposal.jpg" alt="Utsav on one knee holding Devanshi's hand"
+            loading="lazy"></div>
+        <div class="txt reveal">
+          <div class="kicker">Our Story</div>
+          <h2 class="script gold" style="font-size:clamp(46px,9vw,64px);margin:6px 0 14px">A Journey Called Us</h2>
+          <blockquote>“Two hearts, two families, one beautiful forever.”</blockquote>
+          <p>Two separate journeys found their way to each other, and slowly became one shared story, full of laughter,
+            little adventures and a love that keeps growing.</p>
+          <p>From sunny walks and shared smiles to a promise made on one knee, every step has led us here. With the
+            blessings of our families, we now begin the most beautiful chapter of all.</p>
+          <svg class="flourish" viewBox="0 0 200 20" style="margin-left:0">
+            <use href="#flo" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="bigday">
+      <div class="wrap big">
+        <div class="ph reveal"><img src="photos/formal2.jpg" alt="Devanshi and Utsav" loading="lazy"></div>
+        <div class="card reveal">
+          <div class="kicker">The Wedding Ceremony</div>
+          <h3 class="gold">Solemn Vows</h3>
+          <p style="font-style:italic;color:var(--ink-soft)">A promise for life</p>
+          <div class="when">MONDAY, 15 FEBRUARY 2027<br>WEDDING · 5:00 PM<br>DINNER · 7:00 PM</div>
+          <p>We warmly invite you to witness our sacred vows and bless us as we begin our life together, followed by
+            dinner with family and friends.</p>
+          <div class="btns">
+            <a class="btn" target="_blank" rel="noopener"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Devanshi%20weds%20Utsav&amp;dates=20270215T113000Z/20270215T163000Z&amp;location=Shri%20Surat%20Jilla%20Leuva%20Patidar%20Samaj%2C%20Bardoli%2C%20Gujarat&amp;details=Wedding%205%3A00%20PM%20%C2%B7%20Dinner%207%3A00%20PM">Add
+              to Calendar</a>
+            <a class="btn ghost" href="#timeline">View Timeline</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">The Wedding Itinerary</div>
+          <h2 class="gold">The Celebrations</h2>
+        </div>
+        <div class="dayhead reveal">MONDAY · 15 FEBRUARY 2027</div>
+        <div class="tl">
+          <div class="it reveal">
+            <div class="time">7:00 AM</div>
+            <div class="dot">🌼</div>
+            <div class="what"><b>Pithi & Mandap Muharat</b><small>Haldi, laughter &amp; turmeric</small></div>
+          </div>
+          <div class="it reveal">
+            <div class="time">10:00 AM</div>
+            <div class="dot">🪔</div>
+            <div class="what"><b>Ganesh Sthapana</b><small>Invoking Lord Ganesha's blessings</small></div>
+          </div>
+          <div class="it reveal">
+            <div class="time">11:30 AM</div>
+            <div class="dot">🎁</div>
+            <div class="what"><b>Mameru</b><small>Blessings from the maternal family</small></div>
+          </div>
+          <div class="it reveal">
+            <div class="time">12:30 PM</div>
+            <div class="dot">🍃</div>
+            <div class="what"><b>Lunch</b></div>
+          </div>
+          <div class="it reveal">
+            <div class="time">6:00 PM</div>
+            <div class="dot">💍</div>
+            <div class="what"><b>Wedding</b><small>Sacred vows &amp; pheras</small></div>
+          </div>
+          <div class="it reveal">
+            <div class="time">7:30 PM</div>
+            <div class="dot">🍽️</div>
+            <div class="what"><b>Dinner</b><small>Celebrating together</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="family">
+      <div class="wrap">
+        <div class="mantra reveal">
+          <div class="om gold">ॐ</div>
+          <div class="bhag">
+            <div class="guj">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
+            <div class="guj">॥ જય શ્રી કૃષ્ણ ॥</div>
+          </div>
+        </div>
+        <div class="sec-head reveal">
+          <div class="kicker">With love &amp; blessings</div>
+          <h2 class="gold">From Our Families</h2>
+        </div>
+        <div class="fam">
+          <div class="card2 reveal">
+            <p class="msg">With immense joy, we invite you to shower your blessings on our beloved daughter Devanshi as
+              she begins her new journey with Utsav.</p>
+            <h3>SNEHAL &amp; AMISHA<br>SUTARIA</h3>
+            <div class="role">The Bride's Family</div>
+          </div>
+          <div class="card2 reveal">
+            <p class="msg">With hearts full of happiness, we request the honour of your presence as our beloved son
+              Utsav begins his life with Devanshi.</p>
+            <h3>ASHVIN &amp; PALLAVI<br>SHAH</h3>
+            <div class="role">The Groom's Family</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section id="rsvp">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="kicker">Venue &amp; RSVP</div>
+          <h2 class="gold">Let's Celebrate Together</h2>
+        </div>
+        <div class="two">
+          <div class="card2 reveal">
+            <div class="kicker">The Venue</div>
+            <h3 class="t gold">Join Us At</h3>
+            <div class="addr">Shri Surat Jilla Leuva Patidar Samaj</div>
+            <p style="color:var(--ink-soft)">Bardoli, Gujarat, India</p>
+            <a class="btn" style="margin-top:20px" target="_blank" rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Surat+Jilla+Leuva+Patidar+Samaj+Bardoli+Gujarat">📍
+              Get Location</a>
+          </div>
+          <div class="card2 reveal">
+            <div class="kicker">Kindly respond</div>
+            <h3 class="t gold">RSVP</h3>
+            <form class="f" id="rsvpForm" hidden>
+              <label>Your name<input id="rName" maxlength="60" required></label>
+              <div><label>Will you attend?</label>
+                <div class="opts">
+                  <label><input type="radio" name="att" value="yes" checked> Yes, joyfully attending</label>
+                  <label><input type="radio" name="att" value="no"> Regretfully unable to attend</label>
+                </div>
+              </div>
+              <label>Number of guests
+                <select id="rCount">
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4+">4+ Family Members</option>
+                </select>
+              </label>
+              <label>Warm wishes / note for the couple<textarea id="rNote" rows="3" maxlength="500"></textarea></label>
+              <button class="btn" type="submit">Send RSVP</button>
+              <p class="tiny" id="rStatus" style="text-align:center"></p>
+            </form>
+            <p class="tiny" id="rsvpOff">RSVP opens when this invitation is viewed signed in to Claude with access to
+              it.</p>
+            <div id="rsvpAdmin" hidden>
+              <div class="kicker" id="rsvpSum">Responses</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Attending</th>
+                    <th>Guests</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody id="rsvpRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" style="padding-top:10px">
+      <div class="wrap">
+        <div class="card2 reveal" style="max-width:720px;margin:0 auto">
+          <div class="kicker">Share the memories</div>
+          <h3 class="t gold">Your Wedding Photos</h3>
+          <p style="color:var(--ink-soft);font-style:italic">Captured a beautiful moment on our day? Upload it here for
+            us to treasure forever.</p>
+          <div id="upWrap" hidden style="margin-top:18px">
+            <label class="btn" for="upInput" style="cursor:pointer">＋ Add your photos</label>
+            <input id="upInput" type="file" accept="image/*" multiple hidden>
+            <p class="tiny" id="upStatus"></p>
+          </div>
+          <p class="tiny" id="upOff">Photo uploads open when this invitation is viewed signed in to Claude with access
+            to it.</p>
+          <div class="gal" id="guestGal"></div>
+        </div>
+      </div>
+    </section> -->
+
+    <section id="wishes" style="padding-top:10px">
+      <div class="wrap">
+        <div class="card2 reveal" style="max-width:720px;margin:0 auto">
+          <div class="kicker">Guestbook</div>
+          <h3 class="t gold">Wishes for the Couple</h3>
+          <p style="color:var(--ink-soft);font-style:italic">Leave a blessing or a little note for Devanshi &amp; Utsav.
+          </p>
+          <form class="f" id="wishForm" hidden>
+            <input id="wName" maxlength="60" placeholder="Your name" required>
+            <textarea id="wMsg" maxlength="600" rows="4" placeholder="Your message to the newlyweds…"
+              required></textarea>
+            <button class="btn" type="submit">Send your wishes ♡</button>
+            <p class="tiny" id="wStatus" style="text-align:center"></p>
+          </form>
+          <p class="tiny" id="wishOff">The guestbook opens when this invitation is viewed signed in to Claude with
+            access to it.</p>
+          <div id="wishList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="mono gold"><img src="./logo.png" alt="D&amp;U" width="50" height="50"></div>
+      <div class="names">DEVANSHI &amp; UTSAV</div>
+      <p class="tiny">Monday, 15 February 2027 · Bardoli, Gujarat</p>
+      <div class="bhag" style="margin-top:18px">
+        <div class="guj">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
+        <div class="guj">॥ જય શ્રી કૃષ્ણ ॥</div>
+      </div>
+      <p class="tiny" style="margin-top:14px">Designed with 💖 to celebrate our forever</p>
+    </footer>
+
+    <button id="music-btn" type="button" aria-label="Play or pause music">♪</button>
+    <audio id="music" src="music.mp3" loop preload="auto"  ></audio>
+    <div id="lb"><img id="lbImg" alt=""><button type="button" aria-label="Close">×</button></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1">
+          <stop offset="0" stop-color="#c39a52" stop-opacity="0" />
+          <stop offset=".5" stop-color="#c39a52" />
+          <stop offset="1" stop-color="#c39a52" stop-opacity="0" />
+        </linearGradient>
+        <g id="flo">
+          <path d="M0 10 H78 M122 10 H200" stroke="url(#g)" stroke-width="1" />
+          <g transform="translate(100 10)" fill="#e6a9b4">
+            <ellipse rx="2.6" ry="5" transform="translate(0 -4.5)" />
+            <ellipse rx="2.6" ry="5" transform="rotate(72) translate(0 -4.5)" />
+            <ellipse rx="2.6" ry="5" transform="rotate(144) translate(0 -4.5)" />
+            <ellipse rx="2.6" ry="5" transform="rotate(216) translate(0 -4.5)" />
+            <ellipse rx="2.6" ry="5" transform="rotate(288) translate(0 -4.5)" />
+            <circle r="2.2" fill="#c39a52" />
+          </g>
+          <path d="M84 10 q4 -5 8 0 M108 10 q4 -5 8 0" stroke="#7f9c79" fill="none" stroke-width="1" />
+        </g>
+      </defs>
+    </svg>
+
+    <script>
+      (() => {
+        const $ = id => document.getElementById(id);
+        const music = $("music"), mbtn = $("music-btn");
+        let playing = false;
+        const setMusic = on => {
+          playing = on; mbtn.classList.toggle("playing", on); mbtn.textContent = on ? "♫" : "♪";
+          if (on) { music.volume = .3; music.play().catch(() => { playing = false; mbtn.classList.remove("playing"); mbtn.textContent = "♪"; }); } else music.pause();
+        };
+        $("openBtn").addEventListener("click", () => { $("splash").classList.add("gone"); document.body.classList.remove("locked"); $("nav").classList.add("show"); setMusic(true); });
+        mbtn.addEventListener("click", () => setMusic(!playing));
+
+        const slides = [...$("heroBg").querySelectorAll("img")]; let si = 0;
+        setInterval(() => { slides[si].classList.remove("on"); si = (si + 1) % slides.length; slides[si].classList.add("on"); }, 6000);
+
+        const target = Date.parse("2027-02-15T17:00:00+05:30");
+        const pad = n => String(n).padStart(2, "0");
+        const tick = () => {
+          let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+          $("cdD").textContent = Math.floor(s / 86400); s %= 86400;
+          $("cdH").textContent = pad(Math.floor(s / 3600)); s %= 3600;
+          $("cdM").textContent = pad(Math.floor(s / 60)); $("cdS").textContent = pad(s % 60);
+        };
+        tick(); setInterval(tick, 1000);
+
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+        document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+        document.addEventListener("click", e => {
+          const im = e.target.closest(".feat img, .grid img, .gal img, .car-slide img");
+          if (im) { $("lbImg").src = im.src; $("lbImg").alt = im.alt; $("lb").classList.add("on"); }
+        });
+        $("lb").addEventListener("click", e => { if (e.target.id !== "lbImg") $("lb").classList.remove("on"); });
+
+
+        // ----- Photo carousel (infinite loop, autoplay + swipe) -----
+        (() => {
+          const track = $("carTrack"), car = $("car");
+          const originals = [...track.children], N = originals.length;
+          const clones = () => originals.map(el => { const c = el.cloneNode(true); c.setAttribute("aria-hidden", "true"); return c; });
+          track.prepend(...clones()); track.append(...clones());          // [copy][originals][copy]
+          const slides = [...track.children];
+          let cur = N, timer = null, userPaused = false, touching = false, dragging = false, moved = 0, settleT, resumeT;
+
+          const center = el => el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
+          const mark = i => { cur = i; slides.forEach((el, k) => el.classList.toggle("active", k === i)); };
+          const nearest = () => {
+            const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9;
+            slides.forEach((el, k) => { const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+            return best;
+          };
+          const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); mark(i); track.scrollTo({ left: center(slides[i]), behavior: "smooth" }); };
+          const jump = i => {                                               // instant, invisible reposition
+            track.style.scrollBehavior = "auto"; track.style.scrollSnapType = "none";
+            track.scrollLeft = center(slides[i]); void track.offsetWidth;
+            mark(i); track.style.scrollSnapType = ""; track.style.scrollBehavior = "";
+          };
+          const recenter = () => {                                          // after scrolling stops, hop back to the middle copy
+            if (touching || dragging) return;
+            const i = nearest();
+            if (i < N) jump(i + N); else if (i >= 2 * N) jump(i - N); else mark(i);
+          };
+
+          let raf;
+          track.addEventListener("scroll", () => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => { const b = nearest(); if (b !== cur) mark(b); });
+            clearTimeout(settleT); settleT = setTimeout(recenter, 160);
+          }, { passive: true });
+
+          // autoplay
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const stop = () => { clearInterval(timer); timer = null; };
+          const start = () => { if (!reduce && !timer && !userPaused) timer = setInterval(() => { if (!touching && !dragging) go(cur + 1); }, 3200); };
+
+          // touch: pause while the finger is down, resume a few seconds after
+          car.addEventListener("touchstart", () => { touching = true; userPaused = true; stop(); clearTimeout(resumeT); }, { passive: true });
+          const touchDone = () => { touching = false; clearTimeout(settleT); settleT = setTimeout(recenter, 700); clearTimeout(resumeT); resumeT = setTimeout(() => { userPaused = false; start(); }, 3000); };
+          car.addEventListener("touchend", touchDone, { passive: true });
+          car.addEventListener("touchcancel", touchDone, { passive: true });
+
+          // mouse: hover pauses, click-and-drag scrolls
+          car.addEventListener("mouseenter", () => { userPaused = true; stop(); });
+          car.addEventListener("mouseleave", () => { if (!dragging) { userPaused = false; start(); } });
+          let sx = 0, sl = 0;
+          track.addEventListener("pointerdown", e => {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            dragging = true; moved = 0; sx = e.clientX; sl = track.scrollLeft;
+            track.style.scrollSnapType = "none"; track.style.scrollBehavior = "auto";
+          });
+          addEventListener("pointermove", e => { if (!dragging) return; moved = Math.max(moved, Math.abs(e.clientX - sx)); track.scrollLeft = sl - (e.clientX - sx); });
+          addEventListener("pointerup", () => {
+            if (!dragging) return; dragging = false;
+            track.style.scrollSnapType = ""; track.style.scrollBehavior = "";
+            go(nearest());
+          });
+          track.addEventListener("click", e => { if (moved > 5) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+          track.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+
+          // only autoplay while on screen
+          new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .3 }).observe(car);
+          jump(N);
+          addEventListener("resize", () => jump(cur));
+        })();
+
+        const cv = $("petals"), ctx = cv.getContext("2d");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const cols = ["242,188,198", "251,213,193", "228,217,239", "247,205,212", "234,209,153"];
+        let W, H, D = 1; const P = [];
+        const size = () => { D = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; };
+        size(); addEventListener("resize", size);
+        for (let i = 0; i < (W < 600 ? 14 : 24); i++) P.push({ x: Math.random(), y: Math.random(), s: .6 + Math.random(), v: .00025 + Math.random() * .0005, ph: Math.random() * 6.28, c: cols[i % cols.length] });
+        const draw = t => {
+          ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
+          for (const p of P) {
+            p.y += p.v * 16; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); }
+            const x = (p.x + Math.sin(t / 1400 + p.ph) * .03) * W, y = p.y * H;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(t / 1600 + p.ph); ctx.scale(1, .55 + .45 * Math.sin(t / 700 + p.ph));
+            ctx.fillStyle = `rgba(${p.c},.75)`; ctx.beginPath(); ctx.ellipse(0, 0, 7 * p.s, 4.4 * p.s, 0, 0, 7); ctx.fill(); ctx.restore();
+          }
+          requestAnimationFrame(draw);
+        };
+        if (!reduce) requestAnimationFrame(draw);
+
+        const cuse = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+        const txt = v => String(v ?? "");
+        (async () => {
+          const db = await cuse("db");
+          const user = await cuse("user");
+          const uid = user ? await user.id().catch(() => null) : null;
+          const isOwner = user ? await user.isOwner().catch(() => false) : false;
+          if (db) {
+            db.collection("wishes").orderBy("at", "desc").limit(200).onSnapshot(snap => {
+              const list = $("wishList"); list.textContent = "";
+              snap.docs.forEach(d => {
+                const w = d.data() || {};
+                const box = document.createElement("div"); box.className = "wish";
+                const p = document.createElement("p"); p.textContent = txt(w.msg);
+                const by = document.createElement("div"); by.className = "by"; by.textContent = "— " + (txt(w.name) || "A guest");
+                box.append(p, by); list.appendChild(box);
+              });
+            }, () => { });
+            db.collection("photos").limit(300).onSnapshot(snap => {
+              const g = $("guestGal"); g.textContent = "";
+              snap.docs.forEach(d => ((d.data() || {}).ids || []).forEach(id => {
+                if (!/^[0-9a-f]{32}$/i.test(id)) return;
+                const im = document.createElement("img"); im.loading = "lazy"; im.alt = "Guest photo"; im.src = "/_blob/" + id;
+                im.onerror = () => im.remove(); g.appendChild(im);
+              }));
+            }, () => { });
+            if (isOwner) {
+              db.collection("rsvps").limit(500).onSnapshot(snap => {
+                $("rsvpAdmin").hidden = false;
+                const tb = $("rsvpRows"); tb.textContent = ""; let yes = 0, heads = 0;
+                snap.docs.forEach(d => {
+                  const r = d.data() || {}; const tr = document.createElement("tr");
+                  [r.name, r.attending === "yes" ? "Yes" : "No", r.count, r.note].forEach(v => { const td = document.createElement("td"); td.textContent = txt(v); tr.appendChild(td); });
+                  tb.appendChild(tr);
+                  if (r.attending === "yes") { yes++; heads += parseInt(r.count, 10) || 4; }
+                });
+                $("rsvpSum").textContent = `Responses (only you see this): ${snap.docs.length} · attending ${yes} · about ${heads} guests`;
+              }, () => { });
+            }
+          }
+          if (db && uid) {
+            $("rsvpForm").hidden = false; $("rsvpOff").hidden = true;
+            const myR = db.doc("rsvps/" + uid);
+            myR.get().then(d => { const r = d.data(); if (r) { $("rName").value = r.name || ""; $("rCount").value = r.count || "1"; $("rNote").value = r.note || ""; const o = document.querySelector(`input[name=att][value="${r.attending === "no" ? "no" : "yes"}"]`); if (o) o.checked = true; $("rStatus").textContent = "We have your RSVP. You can update it anytime."; } }).catch(() => { });
+            $("rsvpForm").addEventListener("submit", async e => {
+              e.preventDefault();
+              const name = $("rName").value.trim().slice(0, 60); if (!name) return;
+              const attending = document.querySelector("input[name=att]:checked").value;
+              $("rStatus").textContent = "Sending…";
+              try { await myR.set({ name, attending, count: $("rCount").value, note: $("rNote").value.trim().slice(0, 500), at: Date.now() }); $("rStatus").textContent = attending === "yes" ? "Thank you! We can't wait to celebrate with you ♡" : "Thank you for letting us know. We'll miss you ♡"; }
+              catch { $("rStatus").textContent = "Sorry, your RSVP couldn't be saved. Please message the family directly."; }
+            });
+            $("wishForm").hidden = false; $("wishOff").hidden = true;
+            const mine = db.doc("wishes/" + uid);
+            mine.get().then(d => { const w = d.data(); if (w) { $("wName").value = w.name || ""; $("wMsg").value = w.msg || ""; } }).catch(() => { });
+            $("wishForm").addEventListener("submit", async e => {
+              e.preventDefault();
+              const name = $("wName").value.trim().slice(0, 60), msg = $("wMsg").value.trim().slice(0, 600);
+              if (!name || !msg) return;
+              $("wStatus").textContent = "Sending…";
+              try { await mine.set({ name, msg, at: Date.now() }); $("wStatus").textContent = "Thank you for your blessings ♡"; }
+              catch { $("wStatus").textContent = "Sorry, your message couldn't be saved."; }
+            });
+          }
+          const assets = await cuse("assets");
+          if (db && uid && assets) {
+            $("upWrap").hidden = false; $("upOff").hidden = true;
+            const mineP = db.doc("photos/" + uid);
+            $("upInput").addEventListener("change", async e => {
+              const files = [...e.target.files].slice(0, 10); if (!files.length) return;
+              let ids = []; try { ids = ((await mineP.get()).data() || {}).ids || []; } catch { }
+              let n = 0;
+              for (const f of files) {
+                $("upStatus").textContent = `Uploading ${++n} of ${files.length}…`;
+                try { const r = await assets.upload(f); ids.push(r.id); } catch { $("upStatus").textContent = "One photo couldn't be uploaded."; }
+              }
+              try { await mineP.set({ ids: ids.slice(-40), at: Date.now() }); $("upStatus").textContent = "Thank you! Your photos were added ♡"; }
+              catch { $("upStatus").textContent = "Your photos uploaded but couldn't be listed."; }
+              e.target.value = "";
+            });
+          }
+        })();
+      })();
+    </script>
+  </body>
+
+  </html>
+
+</body>
+
+</html>
