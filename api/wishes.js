@@ -41,6 +41,17 @@ const clean = (v, max, keepNewlines) => {
   return s.trim().slice(0, max);
 };
 
+// turns raw Supabase/network errors into a plain-English cause (only shown while WISHES_DEBUG=1)
+function explain(msg) {
+  msg = String(msg || "");
+  if (/PGRST205|Could not find the table|42P01|relation .*wishes.* does not exist/i.test(msg)) return "The 'wishes' table does not exist in this Supabase project. Run supabase.sql in Supabase > SQL Editor.";
+  if (/Supabase 401|Supabase 403|Invalid API key|JWT/i.test(msg)) return "Supabase rejected the key. Make sure SUPABASE_SERVICE_ROLE_KEY is the SECRET key (sb_secret_...), copied in full, from the same project as SUPABASE_URL.";
+  if (/Supabase 404/i.test(msg)) return "Supabase returned 404. Check SUPABASE_URL is exactly https://<project-ref>.supabase.co (and the table exists).";
+  if (/Supabase 5\d\d|timeout|paused/i.test(msg)) return "Supabase is not responding. If this is a free project it may be paused: open the Supabase dashboard and restore it.";
+  if (/fetch failed|ENOTFOUND|ECONNREFUSED|Invalid URL|Failed to parse URL/i.test(msg)) return "Could not reach Supabase. SUPABASE_URL is wrong or malformed (it must look like https://<project-ref>.supabase.co).";
+  return "";
+}
+
 function send(res, status, body) {
   res.setHeader("Cache-Control", "no-store");
   res.status(status).json(body);
@@ -48,7 +59,9 @@ function send(res, status, body) {
 
 module.exports = async (req, res) => {
   if (!SB_URL || !SB_KEY) {
-    return send(res, 503, { error: "not_configured", message: "The guestbook isn't set up yet." });
+    const body = { error: "not_configured", message: "The guestbook isn't set up yet." };
+    if (DEBUG) body.detail = "Missing env var(s): " + [!SB_URL && "SUPABASE_URL", !SB_KEY && "SUPABASE_SERVICE_ROLE_KEY"].filter(Boolean).join(", ") + ". Add them in Vercel, then REDEPLOY.";
+    return send(res, 503, body);
   }
 
   try {
@@ -103,7 +116,10 @@ module.exports = async (req, res) => {
   } catch (err) {
     console.error("wishes api error:", err);
     const body = { error: "server", message: "Something went wrong. Please try again." };
-    if (DEBUG) body.detail = String(err && err.message ? err.message : err).slice(0, 400);
+    if (DEBUG) {
+      body.detail = String(err && err.message ? err.message : err).slice(0, 400);
+      body.hint = explain(body.detail);
+    }
     return send(res, 500, body);
   }
 };

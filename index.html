@@ -1867,7 +1867,11 @@
             if (busy) return; busy = true;
             try {
               const r = await fetch(`/api/wishes?page=${p}&limit=${PER}`, { cache: "no-store" });
-              if (!r.ok) throw new Error(r.status);
+              if (!r.ok) {
+                const e = await r.json().catch(() => ({}));
+                console.error("wishes load failed:", r.status, e);
+                const err = new Error(r.status); err.info = e; throw err;
+              }
               const d = await r.json();
               page = d.page; pages = d.pages;
               render(d.wishes || []);
@@ -1878,9 +1882,12 @@
               $("wishPrev").disabled = page <= 1;
               $("wishNext").disabled = page >= pages;
               if (scroll) list.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            } catch {
+            } catch (err) {
               list.textContent = ""; pager.hidden = true; msgEl.hidden = false;
               msgEl.textContent = "The wishes can't be loaded right now. Please try again later.";
+              // only present while WISHES_DEBUG=1 on the server; remove that env var once fixed
+              const i = err && err.info;
+              if (i && (i.hint || i.detail)) msgEl.textContent += "  [" + (i.hint || i.detail) + "]";
             } finally { busy = false; }
           };
           $("wishPrev").onclick = () => load(page - 1, true);
