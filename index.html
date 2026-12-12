@@ -1183,13 +1183,13 @@
       #wishWrap { max-width: 720px; margin: 18px auto 0; }
       #wishList { min-height: 40px; }
       #wishMsg { text-align: center; }
-      #wishPager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+      #wishPager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 22px 0 10px; }
       #wishPager[hidden] { display: none; }
       #wishPager .pg {
-        width: 42px; height: 42px; border-radius: 50%;
+        min-width: 110px; height: 42px; padding: 0 18px; border-radius: 999px;
         border: 1px solid rgba(195, 154, 82, .6);
         background: rgba(255, 255, 255, .92);
-        color: var(--rose-d); font-size: 24px; line-height: 1; cursor: pointer;
+        color: var(--rose-d); font-family: var(--caps); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; line-height: 1; cursor: pointer;
       }
       #wishPager .pg:disabled { opacity: .35; cursor: default; }
       #wishPager .pinfo { font-family: var(--caps); font-size: 12px; letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; }
@@ -1655,9 +1655,9 @@
           <div id="wishList" aria-live="polite"></div>
           <p class="tiny" id="wishMsg">Loading wishes…</p>
           <nav id="wishPager" hidden aria-label="Wishes pages">
-            <button type="button" class="pg" id="wishPrev" aria-label="Newer wishes">&#8249;</button>
+            <button type="button" class="pg" id="wishPrev" aria-label="Newer wishes">&#8249; Previous</button>
             <span class="pinfo" id="wishInfo"></span>
-            <button type="button" class="pg" id="wishNext" aria-label="Older wishes">&#8250;</button>
+            <button type="button" class="pg" id="wishNext" aria-label="Older wishes">Next &#8250;</button>
           </nav>
         </div>
       </div>
@@ -1847,7 +1847,7 @@
 
         // ===== Guestbook (wishes) — talks to /api/wishes =====
         (() => {
-          const PER = 4;                       // wishes shown per page
+          const PER = 5;                       // wishes shown per page
           const list = $("wishList"), msgEl = $("wishMsg"), pager = $("wishPager");
           const modal = $("wishModal"), form = $("wishForm"), openBtn = $("wishOpen");
           let page = 1, pages = 1, busy = false;
